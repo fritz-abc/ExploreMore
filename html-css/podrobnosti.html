@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Podrobnosti ponudbe – ExploreMore</title>
+  <meta name="description" content="Podrobnosti ponudbe: program, vključene storitve, namestitev in povpraševanje za rezervacijo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+  <header class="glava">
+    <div class="glava-notranja">
+      <a class="logo" href="index.html">Explore<span>More</span></a>
+      <nav class="nav" aria-label="Glavna navigacija">
+        <ul>
+          <li><a href="index.html">Domov</a></li>
+          <li><a href="destinacije.html" class="aktivna" aria-current="page">Destinacije</a></li>
+          <li><a href="ponudbe.html">Ponudbe</a></li>
+          <li><a href="o-nas.html">O nas</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+      <a class="gumb-isci" href="destinacije.html#iskanje">Poišči</a>
+    </div>
+  </header>
+
+  <main>
+    <nav class="drobtine" aria-label="Pot do strani">
+      <a href="index.html">Domov</a> →
+      <a href="destinacije.html">Destinacije</a> →
+      <span id="drobtina-ponudba">Podrobnosti ponudbe</span>
+    </nav>
+
+    <div id="ponudba-ni" class="okvir" hidden>
+      <h1 class="naslov-strani">Ponudba ni najdena</h1>
+      <p>Izbrane ponudbe ni v naši ponudbi. Oglejte si <a href="destinacije.html">vse destinacije in ponudbe</a>.</p>
+    </div>
+
+    <noscript><p class="brez-rezultatov">Za prikaz ponudbe je potreben JavaScript.</p></noscript>
+
+    <div id="vsebina-ponudbe">
+    <h1 class="naslov-strani" id="naslov-ponudbe"></h1>
+
+    <div class="postavitev-podrobnosti">
+      <div class="podrobnosti-levo">
+        <div class="galerija">
+          <div class="galerija-glavna" id="galerija-glavna">
+            <img src="" alt="">
+          </div>
+          <div class="galerija-male" id="galerija-male">
+            <div class="galerija-mala"><img src="" alt=""></div>
+            <div class="galerija-mala"><img src="" alt=""></div>
+            <div class="galerija-mala"><img src="" alt=""></div>
+          </div>
+        </div>
+
+        <section class="okvir opis" aria-labelledby="opis-naslov">
+          <h2 id="opis-naslov">Opis potovanja</h2>
+          <p id="opis-kratek"></p>
+
+          <h3>Program potovanja</h3>
+          <ol class="program" id="program"></ol>
+
+          <h3>Vključene storitve</h3>
+          <ul id="storitve"></ul>
+
+          <h3>Trajanje in namestitev</h3>
+          <p id="namestitev"></p>
+        </section>
+      </div>
+
+      <aside class="okvir rezervacija" aria-labelledby="rezervacija-naslov">
+        <h2 id="rezervacija-naslov">Rezervacija / povpraševanje</h2>
+        <p class="cena-podrobnosti">Cena: <strong id="cena-ponudbe"></strong></p>
+
+        <form action="mailto:info@exploremore.si" method="post" enctype="text/plain">
+          <input type="hidden" id="ponudba-polje" name="ponudba">
+          <div class="polje">
+            <label for="termin">Termin</label>
+            <select id="termin" name="termin" required>
+              <option value="">Izberi termin</option>
+            </select>
+          </div>
+          <div class="polje">
+            <label for="stevilo">Število oseb</label>
+            <select id="stevilo" name="stevilo_oseb" required>
+              <option value="">Izberi število oseb</option>
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5 ali več</option>
+            </select>
+          </div>
+          <div class="polje">
+            <label for="ime">Ime in priimek</label>
+            <input type="text" id="ime" name="ime" required autocomplete="name">
+          </div>
+          <div class="polje">
+            <label for="email">E-poštni naslov</label>
+            <input type="email" id="email" name="email" required autocomplete="email">
+          </div>
+          <div class="polje">
+            <label for="telefon">Telefonska številka</label>
+            <input type="tel" id="telefon" name="telefon" autocomplete="tel">
+          </div>
+          <div class="soglasje">
+            <input type="checkbox" id="pogoji" name="pogoji" required>
+            <label for="pogoji">Strinjam se s pogoji poslovanja</label>
+          </div>
+          <button class="gumb" type="submit">Oddaj povpraševanje</button>
+        </form>
+      </aside>
+    </div>
+    </div>
+  </main>
+
+  <footer class="noga">
+    <div class="noga-notranja">
+      <span>ExploreMore | <a href="o-nas.html">O podjetju</a></span>
+      <span><a href="kontakt.html">Kontakt</a> • Pomoč • Pogoji poslovanja</span>
+      <span>© 2026 ExploreMore | Družbena omrežja</span>
+    </div>
+  </footer>
+  <script src="js/ponudbe.js"></script>
+  <script src="js/podrobnosti.js"></script>
+</body>
+</html>
