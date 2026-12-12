@@ -1,0 +1,37 @@
+# Nastavitve urejevalnikov
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Sistemske datoteke
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Pomožne datoteke LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.nav
+*.snm
+*.vrb
+*.run.xml
+*-blx.bib
+*.xdv
+
+# Začasne in varnostne datoteke
+*.tmp
+*.bak
+*.swp
+*~
