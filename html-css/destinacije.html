@@ -33,91 +33,56 @@
     <div class="postavitev-destinacije">
       <aside class="filtri" aria-label="Filtri">
         <h2>Filtri</h2>
-        <form action="destinacije.html" method="get">
+        <form id="obrazec-filtri" action="destinacije.html" method="get">
           <label for="f-destinacija">Destinacija</label>
           <select id="f-destinacija" name="destinacija">
             <option value="">Vse destinacije</option>
-            <option>Grčija</option>
-            <option>Italija</option>
-            <option>Japonska</option>
-            <option>Španija</option>
           </select>
 
           <label for="f-cena">Cenovni razpon</label>
           <select id="f-cena" name="cena">
             <option value="">Vse cene</option>
-            <option>Do 500 €</option>
-            <option>500 € – 1.000 €</option>
-            <option>Nad 1.000 €</option>
+            <option value="do500">Do 500 €</option>
+            <option value="500-1000">500 € – 1.000 €</option>
+            <option value="nad1000">Nad 1.000 €</option>
           </select>
 
           <label for="f-vrsta">Vrsta potovanja</label>
           <select id="f-vrsta" name="vrsta">
             <option value="">Vse vrste</option>
-            <option>Počitnice</option>
-            <option>Mestni oddih</option>
-            <option>Kulturno potovanje</option>
           </select>
 
           <label for="f-trajanje">Trajanje</label>
           <select id="f-trajanje" name="trajanje">
             <option value="">Poljubno</option>
-            <option>3–5 dni</option>
-            <option>6–8 dni</option>
-            <option>9 dni ali več</option>
+            <option value="3-5">3–5 dni</option>
+            <option value="6-8">6–8 dni</option>
+            <option value="9+">9 dni ali več</option>
           </select>
 
           <button class="gumb" type="submit">Uporabi filtre</button>
+          <button class="gumb gumb-svetel" type="button" id="ponastavi">Ponastavi</button>
         </form>
       </aside>
 
       <section aria-label="Seznam ponudb">
         <div class="iskanje-polje" id="iskanje">
-          <input type="text" name="q" placeholder="Iskanje destinacije ..." aria-label="Iskanje destinacije">
+          <input type="text" id="iskanje-vnos" name="q" placeholder="Iskanje destinacije ..." aria-label="Iskanje destinacije">
         </div>
-        <p class="rezultati-vrstica">Rezultati iskanja: 4 ponudbe | Razvrsti po: cena / priljubljenost</p>
-
-        <div class="mreza-2">
-          <article class="kartica ponudba">
-            <div class="kartica-slika"><img src="images/grcija-santorini.jpg" alt="Santorini z belimi hišami in modrimi kupolami"></div>
-            <div class="kartica-telo">
-              <h2>Grčija – Santorini</h2>
-              <span class="meta">7 dni | počitnice</span>
-              <span class="cena">od 690 €</span>
-              <a class="gumb" href="podrobnosti.html">Podrobnosti →</a>
-            </div>
-          </article>
-
-          <article class="kartica ponudba">
-            <div class="kartica-slika"><img src="images/italija-rim.jpg" alt="Kolosej v Rimu"></div>
-            <div class="kartica-telo">
-              <h2>Italija – Rim</h2>
-              <span class="meta">7 dni | počitnice</span>
-              <span class="cena">od 410 €</span>
-              <a class="gumb" href="podrobnosti.html">Podrobnosti →</a>
-            </div>
-          </article>
-
-          <article class="kartica ponudba">
-            <div class="kartica-slika"><img src="images/japonska-tokio.jpg" alt="Tokio z neonskimi lučmi ponoči"></div>
-            <div class="kartica-telo">
-              <h2>Japonska – Tokio</h2>
-              <span class="meta">7 dni | počitnice</span>
-              <span class="cena">od 1.490 €</span>
-              <a class="gumb" href="podrobnosti.html">Podrobnosti →</a>
-            </div>
-          </article>
-
-          <article class="kartica ponudba">
-            <div class="kartica-slika"><img src="images/spanija-barcelona.jpg" alt="Sagrada Família v Barceloni"></div>
-            <div class="kartica-telo">
-              <h2>Španija – Barcelona</h2>
-              <span class="meta">7 dni | počitnice</span>
-              <span class="cena">od 550 €</span>
-              <a class="gumb" href="podrobnosti.html">Podrobnosti →</a>
-            </div>
-          </article>
+        <div class="rezultati-vrstica">
+          <span id="stevec" aria-live="polite">Rezultati iskanja</span>
+          <label for="razvrsti">Razvrsti po:
+            <select id="razvrsti">
+              <option value="priljubljenost">priljubljenost</option>
+              <option value="cena-nar">cena (najnižja najprej)</option>
+              <option value="cena-pad">cena (najvišja najprej)</option>
+            </select>
+          </label>
         </div>
+
+        <div class="mreza-2" id="seznam-ponudb"></div>
+        <p id="brez-rezultatov" class="brez-rezultatov" hidden>Ni ponudb, ki bi ustrezale iskanju. Poskusite spremeniti filtre.</p>
+        <noscript><p class="brez-rezultatov">Za prikaz ponudb je potreben JavaScript.</p></noscript>
       </section>
     </div>
   </main>
@@ -129,5 +94,7 @@
       <span>© 2026 ExploreMore | Družbena omrežja</span>
     </div>
   </footer>
+  <script src="js/ponudbe.js"></script>
+  <script src="js/destinacije.js"></script>
 </body>
 </html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ponudbe – ExploreMore</title>
+  <meta name="description" content="Počitniški paketi ExploreMore in primerjava ponudb po ceni, trajanju in vključenih storitvah.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+  <header class="glava">
+    <div class="glava-notranja">
+      <a class="logo" href="index.html">Explore<span>More</span></a>
+      <nav class="nav" aria-label="Glavna navigacija">
+        <ul>
+          <li><a href="index.html">Domov</a></li>
+          <li><a href="destinacije.html">Destinacije</a></li>
+          <li><a href="ponudbe.html" class="aktivna" aria-current="page">Ponudbe</a></li>
+          <li><a href="o-nas.html">O nas</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+      <a class="gumb-isci" href="destinacije.html#iskanje">Poišči</a>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="naslov-strani">Ponudbe</h1>
+    <p class="uvod">Izberite počitniški paket in primerjajte ponudbe po ceni, trajanju in vključenih storitvah.</p>
+
+    <section class="razdelek" aria-labelledby="paketi">
+      <h2 id="paketi">Počitniški paketi</h2>
+      <div class="mreza-2" id="paketi-seznam"></div>
+      <noscript><p class="brez-rezultatov">Za prikaz ponudb je potreben JavaScript.</p></noscript>
+    </section>
+
+    <section class="razdelek" aria-labelledby="primerjava">
+      <h2 id="primerjava">Primerjava ponudb</h2>
+      <fieldset class="izbira-primerjave">
+        <legend>Izberite ponudbe za primerjavo</legend>
+        <div id="izbira-primerjave"></div>
+      </fieldset>
+      <div class="tabela-okvir">
+        <table class="tabela-primerjava" id="tabela-primerjava"></table>
+      </div>
+      <p id="primerjava-opozorilo" class="brez-rezultatov" hidden>Izberite vsaj dve ponudbi za primerjavo.</p>
+    </section>
+  </main>
+
+  <footer class="noga">
+    <div class="noga-notranja">
+      <span>ExploreMore | <a href="o-nas.html">O podjetju</a></span>
+      <span><a href="kontakt.html">Kontakt</a> • Pomoč • Pogoji poslovanja</span>
+      <span>© 2026 ExploreMore | Družbena omrežja</span>
+    </div>
+  </footer>
+  <script src="js/ponudbe.js"></script>
+  <script src="js/primerjava.js"></script>
+</body>
+</html>

@@ -9,11 +9,18 @@
   --sivo: #5b6b76;
   --rob: #d3dde2;
   --polmer: 8px;
+  --sirina: 70rem;
 }
 
 * { box-sizing: border-box; }
 
+html { font-size: 100%; }
+
 body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   margin: 0;
   font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
   font-size: 1.05rem;
@@ -39,11 +46,14 @@ img { display: block; max-width: 100%; height: 100%; width: 100%; object-fit: co
 
 /* ---------- GLAVA IN NAVIGACIJA ---------- */
 .glava {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   background: var(--kartica);
   border-bottom: 1px solid var(--rob);
 }
 .glava-notranja {
-  max-width: 1100px;
+  max-width: var(--sirina);
   margin: 0 auto;
   padding: .9rem 1.25rem;
   display: flex;
@@ -90,7 +100,10 @@ img { display: block; max-width: 100%; height: 100%; width: 100%; object-fit: co
 
 /* ---------- VSEBINA ---------- */
 main {
-  max-width: 1100px;
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: var(--sirina);
+  box-sizing: border-box;
   margin: 0 auto;
   padding: 1.5rem 1.25rem 2.5rem;
 }
@@ -126,7 +139,7 @@ main {
 .hero-besedilo { padding: 2.5rem 0 2.5rem 2.5rem; }
 .hero h1 { font-size: 2.6rem; font-weight: 800; }
 .hero p { font-size: 1.15rem; margin: 0 0 1.5rem; color: #d6e6ea; }
-.hero-slika { align-self: stretch; min-height: 320px; background: var(--morje); }
+.hero-slika { align-self: stretch; min-height: 20rem; background: var(--morje); }
 
 .iskalnik { display: flex; gap: .75rem; flex-wrap: wrap; }
 .iskalnik input, .iskalnik select {
@@ -164,7 +177,7 @@ main {
 /* ---------- DESTINACIJE ---------- */
 .postavitev-destinacije {
   display: grid;
-  grid-template-columns: 240px 1fr;
+  grid-template-columns: 15rem 1fr;
   gap: 1.5rem;
   align-items: start;
 }
@@ -190,11 +203,26 @@ select, input[type="text"], input[type="email"], input[type="tel"], textarea {
 }
 
 .iskanje-polje { margin-bottom: .75rem; }
-.rezultati-vrstica { color: var(--sivo); margin: 0 0 1rem; font-size: .95rem; }
+.rezultati-vrstica {
+  color: var(--sivo);
+  margin: 0 0 1rem;
+  font-size: .95rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+.rezultati-vrstica select { width: auto; padding: .3rem .5rem; margin-left: .3rem; }
+.brez-rezultatov { color: var(--sivo); }
+.gumb-svetel { background: transparent; color: var(--morje); border: 1.5px solid var(--morje); }
+.gumb-svetel:hover { background: var(--morje); color: #fff; }
+.filtri .gumb-svetel { margin-top: .6rem; }
+[hidden] { display: none !important; }
 
 .mreza-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
 .ponudba { flex-direction: row; }
-.ponudba .kartica-slika { width: 42%; aspect-ratio: auto; min-height: 200px; flex-shrink: 0; }
+.ponudba .kartica-slika { width: 42%; aspect-ratio: auto; min-height: 12.5rem; flex-shrink: 0; }
 .ponudba .kartica-telo { justify-content: center; }
 .meta { font-size: .9rem; color: var(--sivo); }
 .cena { font-size: 1.3rem; font-weight: 700; color: var(--morje-temno); }
@@ -218,18 +246,84 @@ select, input[type="text"], input[type="email"], input[type="tel"], textarea {
 .okvir dd { margin: 0; color: var(--sivo); }
 .polje { margin-bottom: 1rem; }
 .polje label { display: block; font-weight: 600; margin-bottom: .25rem; }
-textarea { min-height: 150px; resize: vertical; }
+textarea { min-height: 9.5rem; resize: vertical; }
 .soglasje { display: flex; gap: .6rem; align-items: center; margin-bottom: 1.2rem; font-size: .95rem; }
 .soglasje input { width: 1.1rem; height: 1.1rem; }
 
+/* ---------- PODROBNOSTI PONUDBE ---------- */
+.drobtine { font-size: .95rem; color: var(--sivo); margin-top: .5rem; }
+.drobtine a { color: var(--morje); }
+.naslov-podnaslov { font-weight: 600; color: var(--sivo); font-size: .6em; white-space: nowrap; }
+
+.postavitev-podrobnosti {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+.podrobnosti-levo { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+
+.galerija-glavna, .galerija-mala {
+  overflow: hidden;
+  border-radius: var(--polmer);
+  border: 1px solid var(--rob);
+  background: var(--rob);
+}
+.galerija-glavna { aspect-ratio: 16 / 9; }
+.galerija-male { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-top: .75rem; }
+.galerija-mala { aspect-ratio: 4 / 3; }
+.galerija-mala img { transform: scale(2); }
+
+.opis h3 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
+.opis p { margin: 0 0 .5rem; color: var(--sivo); }
+.opis ul, .opis ol { margin: 0; padding-left: 1.2rem; color: var(--sivo); }
+.opis li { margin-bottom: .3rem; }
+.opis .program { list-style: none; padding-left: 0; }
+.opis strong { color: var(--besedilo); }
+
+.rezervacija { position: sticky; top: 1rem; }
+.cena-podrobnosti { margin: 0 0 1.1rem; color: var(--sivo); }
+.cena-podrobnosti strong { font-size: 1.3rem; color: var(--morje-temno); }
+.rezervacija .gumb { width: 100%; }
+
+/* ---------- PONUDBE IN O NAS ---------- */
+.uvod { margin: -.5rem 0 0; color: var(--sivo); }
+.kratek-seznam { margin: 0; padding-left: 1.1rem; color: var(--sivo); font-size: .95rem; }
+.ponudba .kratek-seznam { margin-bottom: .2rem; }
+
+.izbira-primerjave { border: 1px solid var(--rob); border-radius: var(--polmer); background: var(--kartica); padding: .6rem 1rem .9rem; margin: 0 0 1rem; }
+.izbira-primerjave legend { padding: 0 .4rem; font-weight: 600; }
+.izbira-primerjave #izbira-primerjave { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.izbira { display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; }
+.izbira input { width: 1.1rem; height: 1.1rem; }
+
+.tabela-okvir { overflow-x: auto; border: 1px solid var(--rob); border-radius: var(--polmer); background: var(--kartica); }
+.tabela-primerjava { width: 100%; border-collapse: collapse; min-width: 34rem; }
+.tabela-primerjava th, .tabela-primerjava td { text-align: left; vertical-align: top; padding: .75rem 1rem; border-bottom: 1px solid var(--rob); }
+.tabela-primerjava thead th { background: var(--morje-temno); color: #fff; }
+.tabela-primerjava thead a { color: #fff; }
+.tabela-primerjava tbody th { width: 12rem; color: var(--sivo); font-weight: 600; }
+.tabela-primerjava tbody tr:last-child th, .tabela-primerjava tbody tr:last-child td { border-bottom: 0; }
+
+.okvir.o-nas-uvod p { margin: 0 0 .8rem; color: var(--sivo); }
+.okvir.o-nas-uvod p:last-child { margin-bottom: 0; }
+.okvir h3 { font-size: 1.15rem; }
+.okvir p { margin: 0; color: var(--sivo); }
+.faq details { background: var(--kartica); border: 1px solid var(--rob); border-radius: var(--polmer); padding: .8rem 1rem; margin-bottom: .6rem; }
+.faq summary { font-weight: 600; cursor: pointer; }
+.faq details p { margin: .6rem 0 0; color: var(--sivo); }
+.o-nas-cta { margin-top: 2.5rem; text-align: center; }
+.o-nas-cta .gumb { margin: .8rem .3rem 0; }
+
 /* ---------- NOGA ---------- */
 .noga {
+  flex-shrink: 0;
   background: var(--morje-temno);
   color: #cfe0e5;
   font-size: .95rem;
 }
 .noga-notranja {
-  max-width: 1100px;
+  max-width: var(--sirina);
   margin: 0 auto;
   padding: 1.4rem 1.25rem;
   display: flex;
@@ -239,11 +333,28 @@ textarea { min-height: 150px; resize: vertical; }
 }
 .noga a { color: #fff; }
 
+/* ---------- VEČJI ZASLONI ---------- */
+@media (min-width: 1600px) { html { font-size: 112.5%; } }  /* Full HD in več */
+@media (min-width: 2200px) { html { font-size: 137.5%; } }  /* 1440p (2560 px) in več */
+@media (min-width: 3200px) { html { font-size: 175%; } }    /* 4K */
+
+/* Sidro #iskanje ne sme ostati pod lepljivo glavo */
+[id] { scroll-margin-top: 6rem; }
+
 /* ---------- MOBILNI PRIKAZ ---------- */
 @media (max-width: 860px) {
-  .hero, .postavitev-destinacije, .postavitev-kontakt { grid-template-columns: 1fr; }
+  .glava-notranja { gap: .5rem 1rem; padding: .6rem 1rem; }
+  .logo { font-size: 1.3rem; }
+  .gumb-isci { order: 2; margin-left: auto; padding: .3rem .8rem; }
+  .nav { order: 3; flex: 1 0 100%; overflow-x: auto; }
+  .nav ul { flex-wrap: nowrap; gap: 1.1rem; white-space: nowrap; font-size: .98rem; }
+  main { padding: 1rem 1rem 2rem; }
+  .naslov-strani { font-size: 1.6rem; }
+  [id] { scroll-margin-top: 7rem; }
+  .hero, .postavitev-destinacije, .postavitev-kontakt, .postavitev-podrobnosti { grid-template-columns: 1fr; }
+  .rezervacija { position: static; }
   .hero-besedilo { padding: 1.75rem 1.5rem 0; }
-  .hero-slika { min-height: 220px; }
+  .hero-slika { min-height: 14rem; }
   .mreza-3, .mreza-2 { grid-template-columns: 1fr; }
   .ponudba { flex-direction: column; }
   .ponudba .kartica-slika { width: 100%; aspect-ratio: 3 / 2; min-height: 0; }
