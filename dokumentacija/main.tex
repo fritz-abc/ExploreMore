@@ -1,0 +1,307 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[slovene]{babel}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{float}
+
+\geometry{margin=2.5cm}
+\emergencystretch=3em
+
+% Slika posnetka zaslona: ime datoteke, višina, podnapis, oznaka
+\newcommand{\posnetek}[4]{%
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.9\textwidth,height=#2\textheight,keepaspectratio]{slike/#1}
+        \caption{#3}
+        \label{#4}
+    \end{figure}}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{3cm}
+
+    {\Huge \textbf{Dokumentacija spletne strani}}\\[1cm]
+    {\LARGE ExploreMore}\\[2cm]
+
+    Adrijan Šeruga\\
+    Mitja Orešič
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Opis spletne strani}
+
+ExploreMore je spletna stran turistične agencije.
+Obiskovalcem omogoča iskanje destinacij, pregled počitniških paketov
+in primerjavo ponudb ter pošiljanje povpraševanja za rezervacijo potovanja.
+Stran povezuje funkcionalnosti, ki sva jih v prejšnji nalogi spoznala
+pri platformah Booking.com, GetYourGuide in Tripadvisor: pregledno iskanje
+ponudb, predstavitev izletov in aktivnosti ter jasne informacije o storitvah.
+Videz strani sledi žičnim modelom, ki sva jih pripravila pred izdelavo.
+
+Spletna stran ima šest podstrani:
+
+\begin{itemize}
+    \item \textbf{Začetna stran} (\texttt{index.html}): predstavitev agencije,
+    iskalnik in priljubljene destinacije.
+    \item \textbf{Destinacije} (\texttt{destinacije.html}): seznam vseh ponudb
+    z iskanjem, filtri in razvrščanjem.
+    \item \textbf{Podrobnosti} (\texttt{podrobnosti.html}): opis posamezne
+    ponudbe, program potovanja, vključene storitve in obrazec za povpraševanje.
+    \item \textbf{Ponudbe} (\texttt{ponudbe.html}): pregled počitniških
+    paketov in primerjalna tabela ponudb.
+    \item \textbf{O nas} (\texttt{o-nas.html}): predstavitev agencije
+    in pogosta vprašanja.
+    \item \textbf{Kontakt} (\texttt{kontakt.html}): podatki o agenciji
+    in obrazec za pošiljanje sporočila.
+\end{itemize}
+
+\section{Tehnični del}
+
+\subsection{Struktura projekta}
+
+Repozitorij je dostopen na naslovu
+\url{https://github.com/fritz-abc/ExploreMore}.
+Datoteke spletne strani so v mapi \texttt{html-css}, ostale datoteke
+v korenu so dokumentacija in pomožne datoteke projekta.
+
+\begin{minipage}{\textwidth}
+\begin{verbatim}
+ExploreMore/
+|-- .github/
+|   `-- workflows/
+|       `-- pages.yml
+|-- dokumentacija/
+|   |-- main.tex
+|   `-- slike/
+|-- html-css/
+|   |-- index.html
+|   |-- destinacije.html
+|   |-- podrobnosti.html
+|   |-- ponudbe.html
+|   |-- o-nas.html
+|   |-- kontakt.html
+|   |-- css/
+|   |   `-- stil.css
+|   |-- js/
+|   |   |-- ponudbe.js
+|   |   |-- destinacije.js
+|   |   |-- podrobnosti.js
+|   |   `-- primerjava.js
+|   `-- images/
+|-- .gitignore
+|-- FUNKCIONALNOSTI.md
+|-- README.md
+|-- Naloga_6.pdf
+|-- Naloga_6.zip
+`-- wireframe1.png, wireframe2.png, wireframe3.png
+\end{verbatim}
+\end{minipage}
+
+\begin{longtable}{@{}p{5.0cm}p{10.0cm}@{}}
+\textbf{Datoteka ali mapa} & \textbf{Namen} \\
+\hline
+\endhead
+\texttt{html-css/} & vsebina spletne strani, ki se objavi na GitHub Pages \\
+\texttt{html-css/*.html} & šest strani spletnega mesta (glej razdelek~\ref{sec:strani}) \\
+\texttt{html-css/css/stil.css} & skupna datoteka z oblikovanjem, ki jo uporabljajo vse strani \\
+\texttt{html-css/js/} & skripte za iskanje, filtriranje, podrobnosti in primerjavo ponudb \\
+\texttt{html-css/js/ponudbe.js} & podatki o vseh ponudbah; edini vir podatkov za ostale skripte \\
+\texttt{html-css/images/} & fotografije destinacij in slika na začetni strani \\
+\texttt{.github/workflows/}\allowbreak\texttt{pages.yml} & GitHub Action, ki stran samodejno objavi na GitHub Pages \\
+\texttt{dokumentacija/} & izvorna koda tega dokumenta v LaTeXu in posnetki zaslona \\
+\texttt{.gitignore} & seznam datotek, ki jih Git ne spremlja (nastavitve urejevalnika, sistemske in pomožne datoteke LaTeXa) \\
+\texttt{FUNKCIONALNOSTI.md} & seznam funkcionalnosti spletne strani \\
+\texttt{wireframe1.png}, \texttt{wireframe2.png}, \texttt{wireframe3.png} & žični modeli strani, po katerih je narejena stran \\
+\texttt{Naloga\_6.pdf}, \texttt{Naloga\_6.zip} & dokument Pregled obstoječih rešitev iz prejšnje naloge \\
+\texttt{README.md} & kratek opis projekta in povezava do objavljene strani \\
+\end{longtable}
+
+\subsection{Opis strani in povezave med njimi}
+\label{sec:strani}
+
+Vse strani imajo enako zgradbo: glavo z logotipom in navigacijo,
+vsebino in nogo. Skupno oblikovanje je v datoteki \texttt{stil.css},
+zato imajo strani enake barve, pisave in postavitev glave in noge.
+Stran je prilagojena tudi manjšim zaslonom.
+
+\begin{description}
+    \item[Začetna stran.] Vsebuje naslovni del z iskalnikom (polji
+    »Kam želiš potovati?« in »Termin potovanja«) ter tri priljubljene
+    destinacije: Grčijo, Italijo in Japonsko. Vsaka kartica ima gumb
+    »Podrobnosti«.
+    \item[Destinacije.] Stran ima iskalno polje, filtre
+    (destinacija, cenovni razpon, vrsta potovanja in trajanje),
+    izbirnik za razvrščanje ter kartice s ponudbami. Kartice se
+    ustvarijo iz podatkov v \texttt{ponudbe.js}.
+    \item[Podrobnosti.] Ena stran prikaže poljubno ponudbo: vsebino
+    prebere iz naslova (\texttt{podrobnosti.html?}\allowbreak\texttt{id=santorini}).
+    Prikaže galerijo, opis, program po dnevih, vključene storitve,
+    namestitev in obrazec za povpraševanje. Če ponudba z danim
+    identifikatorjem ne obstaja, se prikaže obvestilo.
+    \item[Ponudbe.] Prikaže počitniške pakete s kratkim seznamom storitev
+    in primerjalno tabelo, v kateri obiskovalec izbere ponudbe,
+    ki jih želi primerjati.
+    \item[O nas.] Vsebuje predstavitev agencije, prednosti
+    in pogosta vprašanja z razširljivimi odgovori.
+    \item[Kontakt.] Vsebuje naslov, e-pošto, telefon, delovni čas
+    in obrazec za sporočilo.
+\end{description}
+
+Povezave med stranmi so prikazane v preglednici.
+
+\begin{longtable}{@{}p{4.2cm}p{4.0cm}p{6.6cm}@{}}
+\textbf{Izhodišče} & \textbf{Cilj} & \textbf{Povezava} \\
+\hline
+\endhead
+Glava vseh strani & vse strani & logotip (Domov) in navigacija: Domov, Destinacije, Ponudbe, O nas, Kontakt \\
+Glava vseh strani & Destinacije & gumb »Poišči« (kazalec v iskalnem polju) \\
+Noga vseh strani & O nas, Kontakt & povezavi »O podjetju« in »Kontakt« \\
+Začetna stran & Destinacije & gumb »Iskanje« (z vpisanim iskalnim nizom) in povezava »Poglej vse destinacije in ponudbe« \\
+Začetna stran & Podrobnosti & gumbi »Podrobnosti« pri priljubljenih destinacijah \\
+Destinacije & Podrobnosti & gumb »Podrobnosti« pri vsaki ponudbi \\
+Ponudbe & Podrobnosti & gumb »Podrobnosti« in imena ponudb v primerjalni tabeli \\
+Podrobnosti & Domov, Destinacije & drobtinična pot na vrhu strani \\
+O nas & Destinacije, Kontakt & gumba »Poglej destinacije« in »Kontakt« \\
+\end{longtable}
+
+\subsection{Uporabljene tehnologije in orodja}
+
+\begin{itemize}
+    \item \textbf{HTML5}: zgradba in vsebina strani.
+    \item \textbf{CSS3}: oblikovanje v skupni datoteki, postavitev
+    z mrežo (\textit{grid}) in prilagodljivimi vrsticami (\textit{flexbox}),
+    barve in mere v spremenljivkah, prilagajanje manjšim zaslonom.
+    \item \textbf{JavaScript} (brez dodatnih knjižnic): izpis ponudb,
+    iskanje, filtriranje in razvrščanje, prikaz podrobnosti ponudbe
+    in primerjalna tabela.
+    \item \textbf{Google Fonts}: pisavi Bricolage Grotesque in Source Sans~3
+    (če se ne naložita, stran uporabi sistemske pisave).
+    \item \textbf{Git in GitHub}: nadzor različic in skupno delo.
+    Vsak član je delal na svoji veji, spremembe pa sva združila v vejo \texttt{main}.
+    \item \textbf{GitHub Pages in GitHub Actions}: objava strani.
+    Delovni tok v \texttt{.github/workflows/}\allowbreak\texttt{pages.yml} ob vsaki spremembi
+    mape \texttt{html-css} na veji \texttt{main} stran samodejno
+    zgradi in objavi.
+    \item \textbf{Visual Studio Code}: urejanje
+    kode in lokalni predogled strani.
+    \item \textbf{LaTeX}: priprava te dokumentacije.
+\end{itemize}
+
+\subsection{Prenos projekta in odpiranje strani}
+
+Za lokalni zagon potrebuješ le sodoben spletni brskalnik in
+(za prenos z GitHuba) program Git.
+
+\begin{enumerate}
+    \item Odpri terminal in prenesi repozitorij:
+\begin{verbatim}
+git clone https://github.com/fritz-abc/ExploreMore.git
+cd ExploreMore
+\end{verbatim}
+    \item Odpri mapo \texttt{html-css} in dvakrat klikni
+    datoteko \texttt{index.html}. Stran se odpre v privzetem brskalniku.
+\end{enumerate}
+
+Skripte ne uporabljajo strežnika, zato stran deluje tudi iz odprte
+datoteke. Objavljena različica je dostopna na naslovu
+\url{https://fritz-abc.github.io/ExploreMore/}.
+
+\newpage
+
+\section{Navodila za uporabo}
+
+Obiskovalec se po strani premika s pomočjo navigacije v glavi strani:
+Domov, Destinacije, Ponudbe, O nas in Kontakt.
+Trenutna stran je v navigaciji poudarjena. Gumb »Poišči« v glavi
+odpre stran Destinacije s kazalcem v iskalnem polju.
+Povezavi »O podjetju« in »Kontakt« sta tudi v nogi vsake strani.
+
+\subsection{Začetna stran}
+
+Začetna stran (slika~\ref{fig:index}) predstavi agencijo.
+Obiskovalec lahko v iskalnik vpiše cilj potovanja in termin ter klikne
+»Iskanje«. Odpre se stran Destinacije, kjer je cilj že vpisan v iskalno polje.
+Spodaj so priljubljene destinacije; z gumbom »Podrobnosti« odpre
+opis izbrane ponudbe. Povezava »Poglej vse destinacije in ponudbe«
+vodi na celoten seznam.
+
+\posnetek{index.png}{0.62}{Začetna stran}{fig:index}
+
+\subsection{Destinacije}
+
+Na strani Destinacije (slika~\ref{fig:destinacije}) obiskovalec najde ponudbe na več načinov:
+\begin{itemize}
+    \item V iskalno polje vpiše ime kraja ali države. Seznam se osveži
+    med tipkanjem; iskanje ne razlikuje velikih in malih črk
+    ter šumnikov (»grcija« najde »Grčijo«).
+    \item V stranski vrstici izbere destinacijo, cenovni razpon,
+    vrsto potovanja in trajanje ter klikne »Uporabi filtre«.
+    Gumb »Ponastavi« počisti iskanje in filtre.
+    \item Z izbirnikom »Razvrsti po« uredi ponudbe po priljubljenosti
+    ali ceni (naraščajoče ali padajoče).
+\end{itemize}
+Nad seznamom je število najdenih ponudb. Če nobena ponudba ne ustreza,
+stran to sporoči. Gumb »Podrobnosti« odpre stran z opisom ponudbe.
+
+\posnetek{destinacije.png}{0.62}{Stran Destinacije}{fig:destinacije}
+
+\newpage
+
+\subsection{Podrobnosti ponudbe}
+
+Stran Podrobnosti (slika~\ref{fig:podrobnosti}) prikaže izbrano ponudbo.
+Na vrhu je drobtinična pot (Domov, Destinacije, Podrobnosti ponudbe),
+nato naslov, galerija in opis. Pod opisom so program po dnevih,
+vključene storitve ter trajanje in namestitev.
+V desnem stolpcu je obrazec za rezervacijo oziroma povpraševanje:
+obiskovalec izbere termin in število oseb, vpiše ime in priimek,
+e-poštni naslov ter telefonsko številko, potrdi strinjanje s pogoji
+in klikne »Oddaj povpraševanje«.
+
+\posnetek{podrobnosti.png}{0.7}{Stran Podrobnosti ponudbe (Grčija -- Santorini)}{fig:podrobnosti}
+
+\subsection{Ponudbe}
+
+Stran Ponudbe (slika~\ref{fig:ponudbe}) ima dva dela.
+V zgornjem delu so počitniški paketi s kratkim seznamom storitev
+in ceno; gumb »Podrobnosti« odpre stran s ponudbo.
+V spodnjem delu je primerjava ponudb: obiskovalec s kljukicami izbere
+ponudbe in v tabeli primerja ceno, trajanje, vrsto potovanja,
+namestitev, vključene storitve in najbližji termin.
+Za primerjavo morata biti izbrani vsaj dve ponudbi, sicer stran
+prikaže opozorilo. Imena ponudb v zaglavju tabele vodijo na podrobnosti.
+
+\posnetek{ponudbe.png}{0.7}{Stran Ponudbe s primerjavo}{fig:ponudbe}
+
+\subsection{O nas}
+
+Stran O nas (slika~\ref{fig:onas}) predstavi agencijo in razloge za izbiro
+ExploreMore. Pri pogostih vprašanjih obiskovalec klikne na vprašanje
+in se prikaže odgovor. Na dnu strani sta gumba »Poglej destinacije«
+in »Kontakt«.
+
+\posnetek{o-nas.png}{0.7}{Stran O nas}{fig:onas}
+
+\newpage
+
+\subsection{Kontakt}
+
+Na strani Kontakt (slika~\ref{fig:kontakt}) so naslov, e-poštni naslov,
+telefonska številka in delovni čas agencije. Obiskovalec lahko
+izpolni obrazec: vpiše ime in priimek ter e-poštni naslov,
+izbere zadevo, napiše sporočilo, potrdi strinjanje s pogoji poslovanja
+in klikne »Pošlji sporočilo«.
+
+\posnetek{kontakt.png}{0.62}{Stran Kontakt}{fig:kontakt}
+
+\end{document}
