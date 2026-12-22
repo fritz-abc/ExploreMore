@@ -35,5 +35,5 @@ JavaScript mora biti omogočen. Brez internetne povezave se uporabijo nadomestne
 ## Skupina
 | Ime | GitHub | Vloga |
 |---|---|---|
-| Mitja | @mitja12345 | ___ |
-| Adrijan Šeruga | @fritz-abc | ___ |
+| Mitja | @mitja12345 | član |
+| Adrijan Šeruga | @fritz-abc | vodja |
